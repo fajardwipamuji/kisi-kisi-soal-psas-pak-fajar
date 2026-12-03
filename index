@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisi-Kisi PSAS Agribisnis Ternak — SMKN 2 Purbalingga (SMAKDA)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Tampilan khusus layar vs cetak PDF resmi */
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 15mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      table.print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 10pt;
+      }
+      table.print-table th,
+      table.print-table td {
+        border: 1px solid #1e293b;
+        padding: 7px 8px;
+        vertical-align: top;
+        text-align: left;
+      }
+      table.print-table th {
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 700;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER UTAMA (TAMPILAN LAYAR) ==================== -->
+  <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-600 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-4xl mx-auto px-4 py-4 sm:py-5">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
+          <!-- Ikon Dokumen / Kisi-Kisi -->
+          <svg class="w-6 h-6 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug">
+            Kisi-Kisi PSAS Agribisnis Ternak — SMAKDA
+          </h1>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-0.5 leading-snug">
+            SMKN 2 Purbalingga • Tahun Ajaran 2026/2027 • Guru: Bapak Fajar S.Pt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA (TAMPILAN LAYAR) ==================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-7 space-y-5 no-print">
+
+    <!-- 1. TAB SWITCHER INTERAKTIF -->
+    <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-1.5" role="tablist" aria-label="Pilih Mata Pelajaran">
+      <button
+        id="tab-x"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        class="tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-between gap-2"
+      >
+        <div>
+          <div class="text-[11px] uppercase tracking-wider opacity-80">Kelas X</div>
+          <div class="leading-snug">Dasar-Dasar Agribisnis Ternak (DDAT)</div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 tab-pill">4 Esai</span>
+      </button>
+
+      <button
+        id="tab-xi"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        class="tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-between gap-2"
+      >
+        <div>
+          <div class="text-[11px] uppercase tracking-wider opacity-80">Kelas XI</div>
+          <div class="leading-snug">Agribisnis Ternak Unggas (ATU)</div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 tab-pill">4 Esai</span>
+      </button>
+    </div>
+
+    <!-- 2. KARTU RINGKASAN INFORMASI UJIAN & TOMBOL AKSI CEPAT -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-br from-emerald-50 to-teal-50/70 border-b border-emerald-100 px-5 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="info-jenjang-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 mb-1.5"></span>
+            <h2 id="info-mapel" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug"></h2>
+          </div>
+          <span class="text-xs font-semibold text-emerald-800 bg-white/80 px-3 py-1.5 rounded-xl border border-emerald-200">
+            TA 2026/2027
+          </span>
+        </div>
+
+        <!-- Grid Info Ringkas -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <div class="bg-white/90 rounded-xl p-3 border border-emerald-100">
+            <div class="text-[11px] text-slate-500 font-medium">Jenjang Kelas</div>
+            <div id="info-kelas" class="text-sm font-bold text-slate-900 mt-0.5"></div>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-emerald-100">
+            <div class="text-[11px] text-slate-500 font-medium">Jumlah Soal</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">4 Soal Esai</div>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-emerald-100">
+            <div class="text-[11px] text-slate-500 font-medium">Alokasi Waktu</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">90 Menit</div>
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-emerald-100">
+            <div class="text-[11px] text-slate-500 font-medium">Guru Mapel</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">Bapak Fajar S.Pt.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Cepat -->
+      <div class="p-4 sm:p-5 bg-white grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <!-- Tombol Utama: Latihan Soal PSAS -->
+        <a
+          id="btn-latihan"
+          href="https://latihan-soal-psas-x-at-smt1.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sm:col-span-8 w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+          </svg>
+          <span id="btn-latihan-text">Kerjakan Latihan Soal PSAS (Kelas X)</span>
+        </a>
+
+        <!-- Tombol Sekunder: Cetak / Simpan PDF -->
+        <button
+          id="btn-print"
+          type="button"
+          class="sm:col-span-4 w-full py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+          </svg>
+          <span>Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. PROGRESS BAR PERSIAPAN BELAJAR -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <h3 class="text-sm font-bold text-slate-800">Progres Persiapan Belajar</h3>
+        </div>
+        <span id="progress-label" class="text-xs sm:text-sm font-extrabold text-emerald-700">0 / 4 Materi Dikuasai (0%)</span>
+      </div>
+      <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <p id="progress-hint" class="text-xs text-slate-500 mt-2">
+        Centang tombol <strong>"Sudah Dikuasai"</strong> pada setiap soal di bawah ini untuk memantau kesiapanmu menghadapi PSAS.
+      </p>
+    </section>
+
+    <!-- 4. DAFTAR 4 KARTU KISI-KISI -->
+    <section id="cards-container" class="space-y-4" aria-live="polite"></section>
+
+    <!-- 5. BANNER CTA LATIHAN SOAL PSAS -->
+    <section class="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 rounded-2xl shadow-md p-5 sm:p-6 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 border border-white/25">
+          Uji Pemahamanmu Sekarang
+        </span>
+        <h3 class="text-base sm:text-lg font-extrabold leading-snug">
+          Sudah siap menghadapi PSAS?
+        </h3>
+        <p id="cta-desc" class="text-xs sm:text-sm text-emerald-50 leading-relaxed">
+          Langsung kerjakan simulasi latihan soal interaktif untuk mengukur kesiapanmu sebelum ujian.
+        </p>
+      </div>
+      <a
+        id="cta-latihan-btn"
+        href="https://latihan-soal-psas-x-at-smt1.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full sm:w-auto shrink-0 py-3 px-5 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 active:scale-[0.99] font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
+      >
+        <span id="cta-latihan-text">Mulai Latihan Soal PSAS</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ==================== AREA KHUSUS CETAK / SIMPAN PDF RESMI ==================== -->
+  <section id="print-area" class="print-only">
+    <div style="text-align: center; margin-bottom: 14px;">
+      <h2 style="font-size: 14pt; font-weight: 800; margin: 0;">KISI-KISI SOAL</h2>
+      <h3 style="font-size: 12pt; font-weight: 700; margin: 2px 0 0 0;">PENILAIAN SUMATIF AKHIR SEMESTER (PSAS)</h3>
+    </div>
+
+    <table style="width: 100%; font-size: 10.5pt; margin-bottom: 12px; border: none;">
+      <tr>
+        <td style="width: 24%; padding: 2px 0;">Nama Sekolah</td>
+        <td style="width: 2%;">:</td>
+        <td style="width: 74%; font-weight: 600;">SMKN 2 Purbalingga</td>
+      </tr>
+      <tr>
+        <td style="padding: 2px 0;">Mata Pelajaran</td>
+        <td>:</td>
+        <td id="print-mapel" style="font-weight: 600;"></td>
+      </tr>
+      <tr>
+        <td style="padding: 2px 0;">Program Keahlian</td>
+        <td>:</td>
+        <td>Agribisnis Ternak</td>
+      </tr>
+      <tr>
+        <td style="padding: 2px 0;">Alokasi Waktu</td>
+        <td>:</td>
+        <td>90 menit</td>
+      </tr>
+      <tr>
+        <td style="padding: 2px 0;">Bentuk Soal</td>
+        <td>:</td>
+        <td>Esai (4 Soal)</td>
+      </tr>
+      <tr>
+        <td style="padding: 2px 0;">Tahun Ajaran</td>
+        <td>:</td>
+        <td>2026/2027</td>
+      </tr>
+    </table>
+
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th style="width: 5%;">No</th>
+          <th style="width: 17%;">Aspek</th>
+          <th style="width: 9%;">Bahan Kelas</th>
+          <th style="width: 17%;">Konten/Materi</th>
+          <th style="width: 14%;">Level Kognitif</th>
+          <th style="width: 32%;">Indikator Soal</th>
+          <th style="width: 6%;">No. Soal</th>
+        </tr>
+      </thead>
+      <tbody id="print-table-body"></tbody>
+    </table>
+
+    <!-- Blok Tanda Tangan Resmi -->
+    <div style="margin-top: 32px; display: flex; justify-content: space-between; font-size: 10.5pt; page-break-inside: avoid;">
+      <div style="width: 45%;">
+        <p style="margin: 0;">Mengesahkan,</p>
+        <p style="margin: 2px 0 58px 0;">Kepala Sekolah</p>
+        <p style="margin: 0; font-weight: 700; text-decoration: underline;">Sigit Priyambodo, S.Pt., M.P</p>
+        <p style="margin: 2px 0 0 0;">NIP. 19740224 200604 1 005</p>
+      </div>
+      <div style="width: 45%; padding-left: 24px;">
+        <p style="margin: 0;">Purbalingga, …….November 2026</p>
+        <p style="margin: 2px 0 58px 0;">Guru Mata Pelajaran,</p>
+        <p style="margin: 0; font-weight: 700; text-decoration: underline;">Bapak Fajar S.Pt.</p>
+        <p style="margin: 2px 0 0 0;">NIP. ....................................</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="text-center text-xs text-slate-400 py-5 border-t border-slate-200 bg-white mt-auto no-print">
+    © 2026 Agribisnis Ternak — SMKN 2 Purbalingga (SMAKDA) • Guru: Bapak Fajar S.Pt.
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APLIKASI ==================== -->
+  <script>
+    /**
+     * Data Kisi-Kisi PSAS 2026/2027 untuk Kelas X (DDAT) dan Kelas XI (ATU)
+     */
+    const KISI_DATA = {
+      x: {
+        id: "x",
+        kelas: "X",
+        jenjangLabel: "Kelas X • Agribisnis Ternak",
+        mapel: "Dasar-Dasar Agribisnis Ternak (DDAT)",
+        latihanUrl: "https://latihan-soal-psas-x-at-smt1.vercel.app/",
+        latihanLabel: "Kerjakan Latihan Soal PSAS (Kelas X)",
+        items: [
+          {
+            no: 1,
+            aspek: "Iklim Mikro dan Kenyamanan Ayam",
+            materi: "Pengaruh Kelembapan (RH)",
+            level: "Menganalisis",
+            indikator: "Murid dapat menganalisis alasan kelembapan udara tinggi meningkatkan suhu efektif yang dirasakan ayam.",
+            tips: "Pahami bahwa ayam tidak memiliki kelenjar keringat dan melepas panas lewat pernapasan (panting); kelembapan tinggi menghambat penguapan panas tersebut."
+          },
+          {
+            no: 2,
+            aspek: "Pemanfaatan Limbah Peternakan",
+            materi: "Briket Bioarang Kotoran Sapi",
+            level: "Mengaplikasikan",
+            indikator: "Disajikan rasio bahan baku briket bioarang, murid dapat menghitung takaran masing-masing bahan untuk bobot tertentu tanpa kalkulator.",
+            tips: "Hafalkan rasio 60% kotoran sapi kering, 30% arang sekam, dan 10% tepung kanji, lalu latih hitung cepat tanpa kalkulator untuk bobot 1 Kg, 2 Kg, dst."
+          },
+          {
+            no: 3,
+            aspek: "Smart Farming (IoT)",
+            materi: "Penerapan IoT di Kandang",
+            level: "Menganalisis",
+            indikator: "Murid dapat menganalisis manfaat teknologi IoT pada kandang Closed House dalam meminimalisir stres ternak dan menjaga biosecurity.",
+            tips: "Pahami peran pemantauan dan pengendalian kandang jarak jauh lewat HP/laptop sehingga mengurangi frekuensi masuk kandang secara fisik."
+          },
+          {
+            no: 4,
+            aspek: "Kualitas Telur (SNI)",
+            materi: "Indeks Albumen & Indeks Yolk",
+            level: "Mengaplikasikan & Mengevaluasi",
+            indikator: "Disajikan data tinggi dan diameter albumen serta yolk, murid dapat menghitung Indeks Albumen, Indeks Yolk tanpa kalkulator, serta menyimpulkan tingkat kesegaran telur.",
+            tips: "Kuasai rumus Indeks = Tinggi (H) ÷ Diameter (D) serta rentang telur segar (Indeks Albumen 0,050–0,174 dan Indeks Yolk 0,33–0,50)."
+          }
+        ]
+      },
+      xi: {
+        id: "xi",
+        kelas: "XI",
+        jenjangLabel: "Kelas XI • Agribisnis Ternak",
+        mapel: "Agribisnis Ternak Unggas (ATU)",
+        latihanUrl: "https://latihan-psas-xi-at-smt1.vercel.app/",
+        latihanLabel: "Kerjakan Latihan Soal PSAS (Kelas XI)",
+        items: [
+          {
+            no: 1,
+            aspek: "Manajemen Brooding",
+            materi: "Luas Area & Peralatan Brooding",
+            level: "Mengaplikasikan",
+            indikator: "Disajikan data populasi DOC dan standar rasio pemeliharaan, murid dapat menghitung panjang area brooding persegi panjang, kebutuhan BCF, dan Nipple tanpa kalkulator.",
+            tips: "Kuasai rumus Luas = Populasi ÷ Kepadatan, Panjang = Luas ÷ Lebar, serta rasio standar Baby Chick Feeder (1:50) dan Nipple Drinker (1:20)."
+          },
+          {
+            no: 2,
+            aspek: "Nekropsi & Biosekuriti",
+            materi: "Pengamatan Makroskopis Penyakit",
+            level: "Mengevaluasi / Mendiagnosis",
+            indikator: "Disajikan gejala klinis dan lesi usus patognomonis, murid dapat mendiagnosis jenis penyakit unggas dan mendefinisikan arti pengamatan makroskopis.",
+            tips: "Kenali tanda khas Koksidiosis (dinding usus berdarah dan feses bercampur darah kental) serta definisi makroskopis (diamati langsung dengan mata telanjang)."
+          },
+          {
+            no: 3,
+            aspek: "Nekropsi & Biosekuriti",
+            materi: "SOP Bedah Bangkai Unggas",
+            level: "Menganalisis",
+            indikator: "Murid dapat menganalisis dua tujuan utama mencelupkan bangkai ayam ke dalam air desinfektan sebelum disayat kaitannya dengan K3.",
+            tips: "Ingat 2 tujuan utama pencelupan: mematikan patogen permukaan kulit/bulu dan mencegah bulu/ketombe berterbangan (aerosol) terhirup pernapasan murid."
+          },
+          {
+            no: 4,
+            aspek: "Pasca Panen & RPA",
+            materi: "Tahap Pra-Pemotongan (Stunning)",
+            level: "Mengevaluasi",
+            indikator: "Murid dapat menelaah alasan krusial jantung ayam harus tetap berdetak saat proses pemingsanan listrik (stunning) di Rumah Potong Ayam.",
+            tips: "Hubungkan detak jantung dengan proses bleeding (penuntasan darah) selama 3 menit agar darah keluar tuntas demi standar mutu karkas ASUH."
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "smakda_psas_kisi_progress_v1";
+    let activeTab = "x";
+    let progressState = {};
+
+    // ==================== ELEMEN DOM ====================
+    const tabX = document.getElementById("tab-x");
+    const tabXI = document.getElementById("tab-xi");
+    const infoJenjangBadge = document.getElementById("info-jenjang-badge");
+    const infoMapel = document.getElementById("info-mapel");
+    const infoKelas = document.getElementById("info-kelas");
+    const btnLatihan = document.getElementById("btn-latihan");
+    const btnLatihanText = document.getElementById("btn-latihan-text");
+    const btnPrint = document.getElementById("btn-print");
+    const ctaLatihanBtn = document.getElementById("cta-latihan-btn");
+    const ctaLatihanText = document.getElementById("cta-latihan-text");
+    const ctaDesc = document.getElementById("cta-desc");
+    const progressLabel = document.getElementById("progress-label");
+    const progressBar = document.getElementById("progress-bar");
+    const progressHint = document.getElementById("progress-hint");
+    const cardsContainer = document.getElementById("cards-container");
+    const printMapel = document.getElementById("print-mapel");
+    const printTableBody = document.getElementById("print-table-body");
+
+    // ==================== FUNGSI UTILITAS ====================
+
+    /**
+     * Muat progres belajar dari localStorage secara aman
+     */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        progressState = raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        progressState = {};
+      }
+    }
+
+    /**
+     * Simpan progres belajar ke localStorage
+     */
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (err) {
+        // Abaikan jika penyimpanan browser dibatasi
+      }
+    }
+
+    /**
+     * Tentukan warna badge berdasarkan Level Kognitif
+     */
+    function getLevelBadgeClass(level) {
+      const lower = level.toLowerCase();
+      if (lower.includes("mengevaluasi") || lower.includes("mendiagnosis")) {
+        return "bg-purple-100 text-purple-800 border border-purple-200";
+      }
+      if (lower.includes("menganalisis")) {
+        return "bg-amber-100 text-amber-800 border border-amber-200";
+      }
+      if (lower.includes("mengaplikasikan")) {
+        return "bg-blue-100 text-blue-800 border border-blue-200";
+      }
+      return "bg-slate-100 text-slate-700 border border-slate-200";
+    }
+
+    // ==================== RENDER UI ====================
+
+    /**
+     * Perbarui tampilan tombol Tab Switcher
+     */
+    function updateTabStyles() {
+      const tabs = [
+        { el: tabX, key: "x" },
+        { el: tabXI, key: "xi" }
+      ];
+
+      tabs.forEach(({ el, key }) => {
+        const isActive = activeTab === key;
+        const pill = el.querySelector(".tab-pill");
+        el.setAttribute("aria-selected", isActive ? "true" : "false");
+
+        if (isActive) {
+          el.className = "tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-between gap-2 bg-emerald-600 text-white shadow-sm";
+          pill.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 tab-pill bg-white/20 text-white";
+        } else {
+          el.className = "tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-between gap-2 bg-transparent text-slate-600 hover:bg-slate-100";
+          pill.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 tab-pill bg-slate-100 text-slate-600";
+        }
+      });
+    }
+
+    /**
+     * Perbarui Progress Bar untuk mata pelajaran aktif
+     */
+    function updateProgressBar() {
+      const subject = KISI_DATA[activeTab];
+      const total = subject.items.length;
+      let done = 0;
+
+      subject.items.forEach((item) => {
+        const key = `${subject.id}_${item.no}`;
+        if (progressState[key]) done++;
+      });
+
+      const pct = Math.round((done / total) * 100);
+      progressLabel.textContent = `${done} / ${total} Materi Dikuasai (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+
+      if (done === total) {
+        progressHint.innerHTML = `<span class="text-emerald-700 font-semibold">Mantap! Semua 4 materi ${subject.mapel} sudah kamu kuasai. Siap menghadapi PSAS!</span>`;
+      } else {
+        progressHint.innerHTML = `Centang tombol <strong>"Sudah Dikuasai"</strong> pada setiap soal di bawah ini untuk memantau kesiapanmu menghadapi PSAS.`;
+      }
+    }
+
+    /**
+     * Render seluruh konten (Info, Kartu Kisi-Kisi, dan Tabel Cetak PDF)
+     */
+    function renderActiveSubject() {
+      const subject = KISI_DATA[activeTab];
+
+      // 1. Update Tab & Kartu Info
+      updateTabStyles();
+      infoJenjangBadge.textContent = subject.jenjangLabel;
+      infoMapel.textContent = subject.mapel;
+      infoKelas.textContent = `Kelas ${subject.kelas}`;
+      btnLatihan.href = subject.latihanUrl;
+      btnLatihanText.textContent = subject.latihanLabel;
+      ctaLatihanBtn.href = subject.latihanUrl;
+      ctaLatihanText.textContent = subject.latihanLabel;
+      ctaDesc.textContent = `Langsung kerjakan simulasi latihan soal interaktif ${subject.mapel} untuk mengukur kesiapanmu sebelum PSAS.`;
+
+      // 2. Render 4 Kartu Kisi-Kisi
+      cardsContainer.innerHTML = "";
+      subject.items.forEach((item) => {
+        const key = `${subject.id}_${item.no}`;
+        const isDone = Boolean(progressState[key]);
+        const levelClass = getLevelBadgeClass(item.level);
+
+        const card = document.createElement("article");
+        card.className = `bg-white rounded-2xl shadow-sm border-2 transition-all overflow-hidden ${
+          isDone ? "border-emerald-400 bg-emerald-50/20" : "border-slate-200 hover:border-emerald-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="p-5 sm:p-6 space-y-4">
+            <!-- Baris Atas: Nomor Soal, Level Kognitif, dan Toggle Sudah Dikuasai -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-700 text-white">
+                  Soal No. ${item.no}
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${levelClass}">
+                  ${item.level}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                data-key="${key}"
+                class="toggle-done-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+                  isDone
+                    ? "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700"
+                    : "bg-slate-50 text-slate-700 border-slate-300 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-800"
+                }"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  ${
+                    isDone
+                      ? `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />`
+                      : `<circle cx="12" cy="12" r="9" />`
+                  }
+                </svg>
+                <span>${isDone ? "Sudah Dikuasai" : "Tandai Dikuasai"}</span>
+              </button>
+            </div>
+
+            <!-- Aspek & Konten/Materi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Aspek</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5 leading-snug">${item.aspek}</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Konten / Materi</div>
+                <div class="text-sm font-bold text-emerald-800 mt-0.5 leading-snug">${item.materi}</div>
+              </div>
+            </div>
+
+            <!-- Indikator Soal -->
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Indikator Soal</div>
+              <p class="text-sm sm:text-[15px] text-slate-800 font-medium leading-relaxed">
+                ${item.indikator}
+              </p>
+            </div>
+
+            <!-- Tips Belajar Singkat -->
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+              </svg>
+              <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                <span class="font-bold">Tips Belajar:</span> ${item.tips}
+              </div>
+            </div>
+          </div>
+        `;
+
+        cardsContainer.appendChild(card);
+      });
+
+      // Pasang event listener untuk tombol "Sudah Dikuasai"
+      document.querySelectorAll(".toggle-done-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-key");
+          progressState[key] = !progressState[key];
+          saveProgress();
+          renderActiveSubject();
+        });
+      });
+
+      // 3. Perbarui Progress Bar
+      updateProgressBar();
+
+      // 4. Siapkan Area Cetak / PDF Resmi
+      printMapel.textContent = subject.mapel;
+      printTableBody.innerHTML = "";
+      subject.items.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="text-align: center;">${item.no}</td>
+          <td>${item.aspek}</td>
+          <td style="text-align: center;">${subject.kelas}</td>
+          <td>${item.materi}</td>
+          <td>${item.level}</td>
+          <td>${item.indikator}</td>
+          <td style="text-align: center; font-weight: 700;">${item.no}</td>
+        `;
+        printTableBody.appendChild(tr);
+      });
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    tabX.addEventListener("click", () => {
+      if (activeTab !== "x") {
+        activeTab = "x";
+        renderActiveSubject();
+      }
+    });
+
+    tabXI.addEventListener("click", () => {
+      if (activeTab !== "xi") {
+        activeTab = "xi";
+        renderActiveSubject();
+      }
+    });
+
+    btnPrint.addEventListener("click", () => {
+      window.print();
+    });
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProgress();
+      renderActiveSubject();
+    });
+  </script>
+</body>
+</html>
+```
